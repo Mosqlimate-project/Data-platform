@@ -10,7 +10,7 @@ jobs:
   build:
     environment: build
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read
       issues: write
@@ -44,6 +44,10 @@ jobs:
         large-packages: true
         docker-images: true
         swap-storage: true
+
+    - name: Set up Docker Buildx
+      id: buildx
+      uses: docker/setup-buildx-action@v3
 
     - uses: conda-incubator/setup-miniconda@v3
       with:
@@ -89,8 +93,14 @@ jobs:
     - name: Start containers
       id: start
       continue-on-error: true
+      env:
+        DOCKER_BUILDKIT: "1"
+        BUILDX_BUILDER: ${{ steps.buildx.outputs.name }}
       run: |
-        make up 2>&1 | tee /tmp/container-start.log
+        make \
+          COMPOSE_FILES="docker-compose.dev.yaml .github/docker-compose.ci.yaml" \
+          SERVICES="postgres broker backend" \
+          up 2>&1 | tee /tmp/container-start.log
 
     - name: Collect errors
       if: steps.start.outcome != 'success'

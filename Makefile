@@ -1,5 +1,6 @@
 TEST_SETTINGS ?= mosqlimate.settings.test
 TEST_ARGS ?= --settings=$(TEST_SETTINGS) --verbosity=2
+SERVICES ?=
 
 ENV ?= dev
 ifeq ($(ENV), dev)
@@ -60,7 +61,7 @@ build:
 	docker compose $(COMPOSE_OPTS) build
 
 up:
-	docker compose $(COMPOSE_OPTS) up -d --build
+	docker compose $(COMPOSE_OPTS) up -d --build $(SERVICES)
 
 down:
 	docker compose $(COMPOSE_OPTS) down
