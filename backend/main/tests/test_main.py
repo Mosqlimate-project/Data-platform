@@ -184,6 +184,16 @@ class MainThrottleTest(TestCase):
         user.rate_limit = None
         self.assertTrue(APIThrottle().allow_request(self._req(user=user)))
 
+    def test_staff_hard_limit_denied(self):
+        user = MagicMock()
+        user.is_authenticated = True
+        user.is_staff = True
+        user.is_superuser = False
+        user.pk = 1003
+        limit = int(APIThrottle.hard_rate.split("/")[0])
+        cache.set(f"rate_limit:{user.pk}", limit, timeout=1)
+        self.assertFalse(APIThrottle().allow_request(self._req(user=user)))
+
     def test_invalid_rate_limit_format_allowed(self):
         user = MagicMock()
         user.is_authenticated = True

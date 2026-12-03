@@ -1,0 +1,14 @@
+services:
+  backend:
+    build:
+      cache_from:
+        - type=gha,scope=backend
+      cache_to:
+        - type=gha,scope=backend,mode=min
+
+  postgres:
+    build:
+      cache_from:
+        - type=gha,scope=postgres
+      cache_to:
+        - type=gha,scope=postgres,mode=min
