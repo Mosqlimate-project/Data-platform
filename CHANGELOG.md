@@ -1,6 +1,13 @@
 Release Notes
 ---
 
+## [2.16.4](https://github.com/Mosqlimate-project/Data-platform/compare/2.16.3...2.16.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** cap datastore rate for unlimited users ([#574](https://github.com/Mosqlimate-project/Data-platform/issues/574)) ([4c21e10](https://github.com/Mosqlimate-project/Data-platform/commit/4c21e102aa73664edf10cb50bd5152a2a7091285))
+
 ## [2.16.3](https://github.com/Mosqlimate-project/Data-platform/compare/2.16.2...2.16.3) (2026-11-18)
 
 
