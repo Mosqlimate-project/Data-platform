@@ -29,10 +29,10 @@ repos:
         files: ^backend/
         exclude: ^(.*/migrations/.*|backend/vulture_whitelist\.py)$
         additional_dependencies:
-          - django-stubs
-          - pydantic
-          - types-requests
-          - django-ninja
+          - django-stubs==6.0.5
+          - pydantic==2.13.4
+          - types-requests==2.33.0.20260518
+          - django-ninja==1.6.2
         args:
           - --config-file=pyproject.toml
           - --explicit-package-bases
