@@ -1,6 +1,13 @@
 Release Notes
 ---
 
+## [2.16.5](https://github.com/Mosqlimate-project/Data-platform/compare/2.16.4...2.16.5) (2026-12-12)
+
+
+### Bug Fixes
+
+* **datastore:** warn that exports only include the current page ([#576](https://github.com/Mosqlimate-project/Data-platform/issues/576)) ([000ae21](https://github.com/Mosqlimate-project/Data-platform/commit/000ae213faad99493caa3b2050a6ada5e7eb0358)), closes [#575](https://github.com/Mosqlimate-project/Data-platform/issues/575)
+
 ## [2.16.4](https://github.com/Mosqlimate-project/Data-platform/compare/2.16.3...2.16.4) (2026-12-03)
 
 
