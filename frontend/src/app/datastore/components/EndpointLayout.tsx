@@ -116,6 +116,25 @@ export function EndpointLayout({
               <div className="text-xs text-muted-foreground mb-2">
                 {t('endpoint_layout.accordion.api_builder_desc')}
               </div>
+              <div
+                role="alert"
+                className="rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+              >
+                {t('endpoint_layout.accordion.api_builder_warning')}
+                {moreInfoLink && (
+                  <>
+                    {" "}
+                    <a
+                      href={moreInfoLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline hover:no-underline"
+                    >
+                      {t('endpoint_layout.accordion.api_builder_warning_link')}
+                    </a>
+                  </>
+                )}
+              </div>
               {apiBuilder}
             </div>
           </AccordionCard>
