@@ -850,6 +850,8 @@
       "charts_desc": "Ajuste os parâmetros abaixo para atualizar os gráficos.",
       "api_builder_title": "Construtor de Requisição API",
       "api_builder_desc": "Construa uma consulta API bruta com todos os parâmetros disponíveis.",
+      "api_builder_warning": "A exportação CSV/JSON contém apenas a página atual (até o limite de per_page) e é apenas demonstrativa. Para baixar todos os dados do período selecionado, consulte a API diretamente.",
+      "api_builder_warning_link": "Ver a documentação da API",
       "description_title": "Descrição",
       "dictionary_title": "Dicionário de Dados",
       "no_content": "Nenhum conteúdo de visualização disponível."

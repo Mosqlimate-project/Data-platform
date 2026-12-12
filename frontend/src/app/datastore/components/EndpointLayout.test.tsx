@@ -86,6 +86,34 @@ describe("datastore/components/EndpointLayout", () => {
     expect(screen.getByText("builder-body")).toBeInTheDocument();
   });
 
+  it("shows a warning about the limited export and links to the documentation", () => {
+    render(
+      <EndpointLayout {...baseProps} apiBuilder={<div>builder-body</div>}>
+        <div>chart-content</div>
+      </EndpointLayout>
+    );
+    fireEvent.click(screen.getByText("endpoint_layout.accordion.api_builder_title"));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "endpoint_layout.accordion.api_builder_warning"
+    );
+    expect(
+      screen.getByRole("link", { name: "endpoint_layout.accordion.api_builder_warning_link" })
+    ).toHaveAttribute("href", "https://docs.example");
+  });
+
+  it("hides the documentation link in the warning when moreInfoLink is absent", () => {
+    render(
+      <EndpointLayout {...baseProps} moreInfoLink="" apiBuilder={<div>builder-body</div>}>
+        <div>chart-content</div>
+      </EndpointLayout>
+    );
+    fireEvent.click(screen.getByText("endpoint_layout.accordion.api_builder_title"));
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "endpoint_layout.accordion.api_builder_warning_link" })
+    ).not.toBeInTheDocument();
+  });
+
   it("renders the data dictionary and the description accordion", () => {
     render(
       <EndpointLayout

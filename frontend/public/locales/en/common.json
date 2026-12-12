@@ -850,6 +850,8 @@
       "charts_desc": "Adjust the parameters below to update the charts.",
       "api_builder_title": "API Request Builder",
       "api_builder_desc": "Construct a raw API query with all available parameters.",
+      "api_builder_warning": "The CSV/JSON export contains only the current page (up to the per_page limit) and is for demonstration purposes. To download the full dataset for the selected period, query the API directly.",
+      "api_builder_warning_link": "See the API documentation",
       "description_title": "Description",
       "dictionary_title": "Data Dictionary",
       "no_content": "No visualization content available."
