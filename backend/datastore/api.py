@@ -23,7 +23,7 @@ from django.db.models.functions import Round, Coalesce, Cast
 from django.core.cache import cache
 
 
-from users.auth import UidKeyAuth, AdminJWTAuth
+from users.auth import UidKeyAuth, AdminUidKeyAuth
 from main.schema import NotFoundSchema, InternalErrorSchema, BadRequestSchema
 from main.utils import UFs, UF_CODES, CODES_UF
 from main.models import APILog
@@ -287,7 +287,7 @@ def get_infodengue(
         404: NotFoundSchema,
         500: InternalErrorSchema,
     },
-    auth=AdminJWTAuth(),
+    auth=AdminUidKeyAuth(),
 )
 @paginate(paginator)
 @csrf_exempt

@@ -11,6 +11,7 @@ from users.auth import (
     AdminJWTAuth,
     OptionalJWTAuth,
     UidKeyAuth,
+    AdminUidKeyAuth,
     OptionalUidKeyAuth,
     SdkKeyAuth,
     ChartAuth,
@@ -221,6 +222,22 @@ class UsersAuthTest(TestCase):
         self.user.save()
         with self.assertRaises(InvalidUIDKey):
             UidKeyAuth().authenticate(req, self.user.api_key())
+
+    def test_admin_uid_key_non_staff_forbidden(self):
+        req = _Req(user=MagicMock())
+        req.user.is_authenticated = False
+        with self.assertRaises(Exception):
+            AdminUidKeyAuth().authenticate(req, self.user.api_key())
+
+    def test_admin_uid_key_staff_ok(self):
+        admin = User.objects.create_superuser(
+            username="staffuid", email="su@test.com", password="p"
+        )
+        req = _Req(user=MagicMock())
+        req.user.is_authenticated = False
+        self.assertEqual(
+            AdminUidKeyAuth().authenticate(req, admin.api_key()), admin
+        )
 
     def test_optional_uid_key_anonymous(self):
         req = _Req(user=MagicMock())
