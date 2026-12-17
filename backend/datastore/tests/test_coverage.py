@@ -5,7 +5,6 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from django.test import Client, TestCase, TransactionTestCase
 from django.core.cache import cache
 from users.models import CustomUser
-from users.jwt import create_access_token
 
 from datastore import models as m
 from datastore import filters as dtf
@@ -173,11 +172,7 @@ class NotificacaoAPITest(DataStoreBase):
             email="notifadmin@test.com",
             password="adminpass",
         )
-        self.admin_headers = {
-            "HTTP_AUTHORIZATION": (
-                f"Bearer {create_access_token({'sub': str(self.admin.pk)})}"
-            )
-        }
+        self.admin_headers = {"HTTP_X_UID_KEY": self.admin.api_key()}
         self.notificacao = m.Notificacao.objects.using("infodengue").create(
             dt_notific=date(2024, 1, 10),
             se_notif=2,
@@ -199,10 +194,9 @@ class NotificacaoAPITest(DataStoreBase):
         self.assertEqual(r.status_code, 401)
 
     def test_notificacao_non_admin_forbidden(self):
-        token = create_access_token({"sub": str(self.user.pk)})
         r = self.client.get(
             "/api/datastore/notificacao/",
-            HTTP_AUTHORIZATION=f"Bearer {token}",
+            HTTP_X_UID_KEY=self.user.api_key(),
         )
         self.assertEqual(r.status_code, 403)
 

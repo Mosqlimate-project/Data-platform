@@ -117,6 +117,16 @@ class UidKeyAuth(APIKeyHeader):
         raise InvalidUIDKey
 
 
+class AdminUidKeyAuth(UidKeyAuth):
+    def authenticate(self, request, uidkey):
+        user = super().authenticate(request, uidkey)
+
+        if user and not (user.is_staff or user.is_superuser):
+            raise HttpError(403, "Forbidden")
+
+        return user
+
+
 class OptionalUidKeyAuth(UidKeyAuth):
     def __call__(self, request):
         try:
