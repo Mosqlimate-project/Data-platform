@@ -23,7 +23,7 @@ from django.db.models.functions import Round, Coalesce, Cast
 from django.core.cache import cache
 
 
-from users.auth import UidKeyAuth
+from users.auth import UidKeyAuth, AdminJWTAuth
 from main.schema import NotFoundSchema, InternalErrorSchema, BadRequestSchema
 from main.utils import UFs, UF_CODES, CODES_UF
 from main.models import APILog
@@ -31,6 +31,7 @@ from registry.pagination import PagesPagination
 from vis.brasil.models import Macroregion, State, GeoMacroSaude
 from .models import (
     Municipio,
+    Notificacao,
     HistoricoAlerta,
     HistoricoAlertaZika,
     HistoricoAlertaChik,
@@ -276,6 +277,33 @@ def get_infodengue(
 
     data = filters.filter(data)
 
+    return data
+
+
+@router.get(
+    "/notificacao/",
+    response={
+        200: List[schema.NotificacaoSchema],
+        404: NotFoundSchema,
+        500: InternalErrorSchema,
+    },
+    auth=AdminJWTAuth(),
+)
+@paginate(paginator)
+@csrf_exempt
+def get_notificacao(
+    request,
+    filters: filters.NotificacaoFilterSchema = Query(...),
+    **kwargs,
+):
+    APILog.from_request(request)
+
+    try:
+        data = Notificacao.objects.using("infodengue").all()
+    except OperationalError:  # pragma: no cover - paginated
+        return 500, {"message": "Server error. Please contact the moderation"}
+
+    data = filters.filter(data)
     return data
 
 

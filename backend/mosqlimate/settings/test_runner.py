@@ -101,6 +101,45 @@ CREATE TABLE IF NOT EXISTS "Municipio" (
 );
 """
 
+NOTIFICACAO_DDL = """
+CREATE TABLE IF NOT EXISTS "Notificacao" (
+    "id" bigserial PRIMARY KEY,
+    "dt_notific" date,
+    "se_notif" integer,
+    "ano_notif" integer,
+    "dt_sin_pri" date,
+    "se_sin_pri" integer,
+    "dt_digita" date,
+    "municipio_geocodigo" integer,
+    "nu_notific" integer,
+    "cid10_codigo" varchar(5),
+    "dt_nasc" date,
+    "cs_sexo" varchar(1),
+    "nu_idade_n" integer,
+    "resul_pcr" numeric,
+    "criterio" numeric,
+    "classi_fin" numeric,
+    "dt_chik_s1" date,
+    "dt_chik_s2" date,
+    "dt_prnt" date,
+    "res_chiks1" varchar(255),
+    "res_chiks2" varchar(255),
+    "resul_prnt" varchar(255),
+    "dt_soro" date,
+    "resul_soro" varchar(255),
+    "dt_ns1" date,
+    "resul_ns1" varchar(255),
+    "dt_viral" date,
+    "resul_vi_n" varchar(255),
+    "dt_pcr" date,
+    "sorotipo" varchar(255),
+    "id_distrit" numeric,
+    "id_bairro" numeric,
+    "nm_bairro" varchar(255),
+    "id_unidade" numeric
+);
+"""
+
 VEGETATION_INDEX_METRICS_DDL = """
 CREATE TABLE IF NOT EXISTS vegetation_index_metrics (
     "date" date PRIMARY KEY,
@@ -153,6 +192,7 @@ class SimpleTestRunner(DiscoverRunner):
         cursor.execute(COPERNICUS_BRASIL_DDL)
         cursor.execute(COPERNICUS_BRASIL_PRECIP_FIXED_DDL)
         cursor.execute(MUNICIPIO_DDL)
+        cursor.execute(NOTIFICACAO_DDL)
         cursor.execute(VEGETATION_INDEX_METRICS_DDL)
         self._seed_test_data(cursor)
         self._clean_migration_seeds(cursor)
