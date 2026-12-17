@@ -1,6 +1,13 @@
 Release Notes
 ---
 
+# [2.17.0](https://github.com/Mosqlimate-project/Data-platform/compare/2.16.5...2.17.0) (2026-12-17)
+
+
+### Features
+
+* **datastore:** add admin-only Notificacao endpoint ([#577](https://github.com/Mosqlimate-project/Data-platform/issues/577)) ([730e913](https://github.com/Mosqlimate-project/Data-platform/commit/730e913af5bb88c3ffdbd8ed62f4f3803d378c7b))
+
 ## [2.16.5](https://github.com/Mosqlimate-project/Data-platform/compare/2.16.4...2.16.5) (2026-12-12)
 
 
