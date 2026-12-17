@@ -270,6 +270,127 @@ class Municipio(models.Model):
         db_table = '"Municipio"'
 
 
+class Notificacao(models.Model):
+    id = models.BigAutoField(  # type: ignore[var-annotated]
+        primary_key=True, db_column="id"
+    )
+    dt_notific = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_notific"
+    )
+    se_notif = models.IntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="se_notif"
+    )
+    ano_notif = models.IntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="ano_notif"
+    )
+    dt_sin_pri = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_sin_pri"
+    )
+    se_sin_pri = models.IntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="se_sin_pri"
+    )
+    dt_digita = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_digita"
+    )
+    municipio_geocodigo = models.IntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="municipio_geocodigo"
+    )
+    nu_notific = models.IntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="nu_notific"
+    )
+    cid10_codigo = models.CharField(  # type: ignore[var-annotated]
+        max_length=5, null=True, blank=True, db_column="cid10_codigo"
+    )
+    dt_nasc = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_nasc"
+    )
+    cs_sexo = models.CharField(  # type: ignore[var-annotated]
+        max_length=1, null=True, blank=True, db_column="cs_sexo"
+    )
+    nu_idade_n = models.IntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="nu_idade_n"
+    )
+    resul_pcr = models.DecimalField(  # type: ignore[var-annotated]
+        max_digits=10,
+        decimal_places=0,
+        null=True,
+        blank=True,
+        db_column="resul_pcr",
+    )
+    criterio = models.DecimalField(  # type: ignore[var-annotated]
+        max_digits=10,
+        decimal_places=0,
+        null=True,
+        blank=True,
+        db_column="criterio",
+    )
+    classi_fin = models.DecimalField(  # type: ignore[var-annotated]
+        max_digits=10,
+        decimal_places=0,
+        null=True,
+        blank=True,
+        db_column="classi_fin",
+    )
+    dt_chik_s1 = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_chik_s1"
+    )
+    dt_chik_s2 = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_chik_s2"
+    )
+    dt_prnt = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_prnt"
+    )
+    res_chiks1 = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="res_chiks1"
+    )
+    res_chiks2 = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="res_chiks2"
+    )
+    resul_prnt = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="resul_prnt"
+    )
+    dt_soro = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_soro"
+    )
+    resul_soro = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="resul_soro"
+    )
+    dt_ns1 = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_ns1"
+    )
+    resul_ns1 = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="resul_ns1"
+    )
+    dt_viral = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_viral"
+    )
+    resul_vi_n = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="resul_vi_n"
+    )
+    dt_pcr = models.DateField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="dt_pcr"
+    )
+    sorotipo = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="sorotipo"
+    )
+    id_distrit = models.BigIntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="id_distrit"
+    )
+    id_bairro = models.BigIntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="id_bairro"
+    )
+    nm_bairro = models.CharField(  # type: ignore[var-annotated]
+        max_length=255, null=True, blank=True, db_column="nm_bairro"
+    )
+    id_unidade = models.BigIntegerField(  # type: ignore[var-annotated]
+        null=True, blank=True, db_column="id_unidade"
+    )
+
+    class Meta:
+        managed = False
+        db_table = '"Notificacao"'
+
+
 class HistoricoAlerta(models.Model):
     data_iniSE = models.DateField(  # type: ignore[var-annotated]
         null=False, db_column="data_iniSE", db_index=True

@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from django.test import Client, TestCase, TransactionTestCase
 from django.core.cache import cache
 from users.models import CustomUser
+from users.jwt import create_access_token
 
 from datastore import models as m
 from datastore import filters as dtf
@@ -162,6 +163,74 @@ class InfodengueAPITest(DataStoreBase):
 
         with self.assertRaises(ValueError):
             get_infodengue_queryset("dengue", macroregion=2)
+
+
+class NotificacaoAPITest(DataStoreBase):
+    def setUp(self):
+        super().setUp()
+        self.admin = CustomUser.objects.create_superuser(
+            username="notifadmin",
+            email="notifadmin@test.com",
+            password="adminpass",
+        )
+        self.admin_headers = {
+            "HTTP_AUTHORIZATION": (
+                f"Bearer {create_access_token({'sub': str(self.admin.pk)})}"
+            )
+        }
+        self.notificacao = m.Notificacao.objects.using("infodengue").create(
+            dt_notific=date(2024, 1, 10),
+            se_notif=2,
+            ano_notif=2024,
+            dt_sin_pri=date(2024, 1, 5),
+            se_sin_pri=1,
+            municipio_geocodigo=3304557,
+            nu_notific=123456,
+            cid10_codigo="A90",
+            cs_sexo="F",
+            nu_idade_n=30,
+            resul_pcr=1,
+            criterio=1,
+            classi_fin=1,
+        )
+
+    def test_notificacao_requires_auth(self):
+        r = self.client.get("/api/datastore/notificacao/")
+        self.assertEqual(r.status_code, 401)
+
+    def test_notificacao_non_admin_forbidden(self):
+        token = create_access_token({"sub": str(self.user.pk)})
+        r = self.client.get(
+            "/api/datastore/notificacao/",
+            HTTP_AUTHORIZATION=f"Bearer {token}",
+        )
+        self.assertEqual(r.status_code, 403)
+
+    def test_notificacao_admin_success(self):
+        r = self.client.get(
+            "/api/datastore/notificacao/",
+            {
+                "start": "2024-01-01",
+                "end": "2024-01-31",
+                "geocode": 3304557,
+                "cid10_codigo": "A90",
+                "nu_notific": 123456,
+            },
+            **self.admin_headers,
+        )
+        self.assertEqual(r.status_code, 200)
+        items = r.json()["items"]
+        self.assertEqual(len(items) >= 1, True)
+        self.assertEqual(items[0]["cid10_codigo"], "A90")
+
+    def test_notificacao_admin_no_match(self):
+        r = self.client.get(
+            "/api/datastore/notificacao/",
+            {"geocode": 9999999},
+            **self.admin_headers,
+        )
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["items"], [])
 
 
 class ClimateWeeklyAPITest(DataStoreBase):

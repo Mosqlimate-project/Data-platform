@@ -16,6 +16,18 @@ class VegetationIndexMetricFilterSchema(FilterSchema):
     attributes: Optional[List[str]] = Field(default=None, q="attribute__in")  # type: ignore[call-overload]
 
 
+class NotificacaoFilterSchema(FilterSchema):
+    """url/?parameters to search for "Municipio"."Notificacao" table"""
+
+    start: Optional[date] = Field(default=None, q="dt_notific__gte")  # type: ignore[call-overload]
+    end: Optional[date] = Field(default=None, q="dt_notific__lte")  # type: ignore[call-overload]
+    geocode: Optional[int] = Field(default=None, q="municipio_geocodigo")  # type: ignore[call-overload]
+    cid10_codigo: Optional[str] = Field(default=None, q="cid10_codigo")  # type: ignore[call-overload]
+    nu_notific: Optional[int] = Field(default=None, q="nu_notific")  # type: ignore[call-overload]
+    ano_notif: Optional[int] = Field(default=None, q="ano_notif")  # type: ignore[call-overload]
+    se_notif: Optional[int] = Field(default=None, q="se_notif")  # type: ignore[call-overload]
+
+
 class HistoricoAlertaFilterSchema(FilterSchema):
     """url/?paremeters to search for "Municipios"."Historico_alerta" table"""
 

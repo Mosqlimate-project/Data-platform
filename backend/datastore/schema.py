@@ -46,6 +46,43 @@ class DengueGlobalSchema(Schema):
     uf: str
 
 
+class NotificacaoSchema(Schema):
+    id: Optional[int] = None
+    dt_notific: Optional[date] = None
+    se_notif: Optional[int] = None
+    ano_notif: Optional[int] = None
+    dt_sin_pri: Optional[date] = None
+    se_sin_pri: Optional[int] = None
+    dt_digita: Optional[date] = None
+    municipio_geocodigo: Optional[int] = None
+    nu_notific: Optional[int] = None
+    cid10_codigo: Optional[str] = None
+    dt_nasc: Optional[date] = None
+    cs_sexo: Optional[str] = None
+    nu_idade_n: Optional[int] = None
+    resul_pcr: Optional[float] = None
+    criterio: Optional[float] = None
+    classi_fin: Optional[float] = None
+    dt_chik_s1: Optional[date] = None
+    dt_chik_s2: Optional[date] = None
+    dt_prnt: Optional[date] = None
+    res_chiks1: Optional[str] = None
+    res_chiks2: Optional[str] = None
+    resul_prnt: Optional[str] = None
+    dt_soro: Optional[date] = None
+    resul_soro: Optional[str] = None
+    dt_ns1: Optional[date] = None
+    resul_ns1: Optional[str] = None
+    dt_viral: Optional[date] = None
+    resul_vi_n: Optional[str] = None
+    dt_pcr: Optional[date] = None
+    sorotipo: Optional[str] = None
+    id_distrit: Optional[int] = None
+    id_bairro: Optional[int] = None
+    nm_bairro: Optional[str] = None
+    id_unidade: Optional[int] = None
+
+
 class HistoricoAlertaSchema(Schema):
     data_iniSE: date
     SE: Optional[int]

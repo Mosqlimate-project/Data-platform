@@ -1,5 +1,6 @@
 from .models import (
     HistoricoAlerta,
+    Notificacao,
     CopernicusBrasil,
     CopernicusBrasilPrecipFixed,
     VegetationIndexMetric,
@@ -8,7 +9,7 @@ from .models import (
 )
 
 WEATHER_MODELS = [CopernicusBrasil, CopernicusBrasilPrecipFixed]
-MUNICIPIO_MODELS = [HistoricoAlerta]
+MUNICIPIO_MODELS = [HistoricoAlerta, Notificacao]
 VEG_INDICEDS_MODELS = [VegetationIndexMetric]
 DENGUE_GLOBAL_MODELS = [Municipio]
 EPISCANNER_MODELS = [EpiscannerSirParams]
