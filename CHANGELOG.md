@@ -1,6 +1,13 @@
 Release Notes
 ---
 
+## [2.17.1](https://github.com/Mosqlimate-project/Data-platform/compare/2.17.0...2.17.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **datastore:** use API key auth for Notificacao endpoint ([#578](https://github.com/Mosqlimate-project/Data-platform/issues/578)) ([114a91f](https://github.com/Mosqlimate-project/Data-platform/commit/114a91f04e9077f0d8686db3d7a9c7a49f294883))
+
 # [2.17.0](https://github.com/Mosqlimate-project/Data-platform/compare/2.16.5...2.17.0) (2026-12-17)
 
 
