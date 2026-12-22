@@ -290,6 +290,6 @@ class EpiscannerChartOut(Schema):
     total_cases: float
     alpha: float
     sum_res: float
-    ep_ini: str
-    ep_end: str
-    ep_dur: int
+    ep_ini: Optional[str] = None
+    ep_end: Optional[str] = None
+    ep_dur: Optional[int] = None

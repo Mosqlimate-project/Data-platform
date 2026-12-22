@@ -24,7 +24,7 @@ class UserOutSchema(Schema):
     name: Optional[str] = None
     is_active: bool
     is_staff: bool
-    rate_limit: str
+    rate_limit: Optional[str] = None
     uuid: UUID4
     homepage: Optional[str] = None
 
