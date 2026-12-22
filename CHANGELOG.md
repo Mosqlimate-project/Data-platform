@@ -1,6 +1,13 @@
 Release Notes
 ---
 
+## [2.17.2](https://github.com/Mosqlimate-project/Data-platform/compare/2.17.1...2.17.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **api:** handle nullable fields in response schemas ([#579](https://github.com/Mosqlimate-project/Data-platform/issues/579)) ([984bf70](https://github.com/Mosqlimate-project/Data-platform/commit/984bf703b2b3d16e486a190957792f82b4369b00))
+
 ## [2.17.1](https://github.com/Mosqlimate-project/Data-platform/compare/2.17.0...2.17.1) (2026-12-17)
 
 
