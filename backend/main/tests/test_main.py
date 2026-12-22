@@ -247,6 +247,7 @@ class MainThrottleTest(TestCase):
 
 class APILogAdminTest(TestCase):
     def setUp(self):
+        cache.clear()
         self.client = Client()
         self.admin = User.objects.create_superuser(
             username="admintest",
