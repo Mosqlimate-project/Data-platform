@@ -12,7 +12,7 @@ type User = {
   name: string | null;
   is_active: boolean;
   is_staff: boolean;
-  rate_limit: string;
+  rate_limit: string | null;
   uuid: string;
   homepage: string | null;
 };
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
 
   const openRateLimitModal = (user: User) => {
     setSelectedUser(user);
-    const [val, unit] = user.rate_limit.split("/");
+    const [val, unit] = (user.rate_limit ?? "").split("/");
     setRateValue(parseInt(val) || 10);
     setRateUnit((unit as "s" | "m" | "d") || "s");
     setShowBlockRateModal(true);
@@ -560,7 +560,7 @@ export default function AdminDashboard() {
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-2">
                             <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 border border-slate-200/40 dark:border-slate-700/40">
-                              {user.rate_limit}
+                              {user.rate_limit ?? "—"}
                             </span>
                             {!user.is_staff && (
                               <button

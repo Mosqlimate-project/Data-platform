@@ -279,6 +279,18 @@ class APILogAdminTest(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertIn("normaluser", [u["username"] for u in resp.json()])
 
+    def test_list_all_users_with_null_rate_limit(self):
+        User.objects.create_user(
+            username="nullratelimit",
+            email="null@test.com",
+            password="pass",
+            rate_limit=None,
+        )
+        resp = self.client.get("/api/log/users/", **self.headers)
+        self.assertEqual(resp.status_code, 200)
+        users = {u["username"]: u for u in resp.json()}
+        self.assertIsNone(users["nullratelimit"]["rate_limit"])
+
     def test_usage_total(self):
         resp = self.client.get(
             "/api/log/usage/",
